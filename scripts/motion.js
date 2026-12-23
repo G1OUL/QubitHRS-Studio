@@ -73,6 +73,26 @@
       else if (!list.querySelector("[aria-selected=true]") || location.hash === "#services") choose(0);
     }
     tabs.forEach((tab, i) => {
+      const counter = panels[i].querySelector(".service-count");
+      if (counter) {
+        for (const direction of [-1, 1]) {
+          const target = (i + direction + tabs.length) % tabs.length;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.step = direction;
+          button.setAttribute(
+            "aria-label",
+            (direction < 0 ? "Previous service, " : "Next service, ") + tabs[target].textContent.trim(),
+          );
+          button.innerHTML = '<i class="st-icon i-arrow-right" aria-hidden="true"></i>';
+          button.addEventListener("click", () => {
+            tabs[target].click();
+            panels[target].querySelector('[data-step="' + direction + '"]').focus({ preventScroll: true });
+          });
+          if (direction < 0) counter.prepend(button);
+          else counter.append(button);
+        }
+      }
       tab.setAttribute("role", "tab");
       tab.setAttribute("aria-controls", panels[i].id);
       panels[i].setAttribute("role", "tabpanel");
