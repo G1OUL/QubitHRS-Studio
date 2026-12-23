@@ -874,34 +874,187 @@ body.studio.st-inner .btn-primary :is(span, svg) {
 }
 .st-stack {
   max-width: 940px;
-  padding-bottom: 80px;
+  padding-block: 26px 70px;
+  scroll-margin-top: 94px;
 }
 .st-stack h2 {
   text-align: center;
-  font-size: clamp(28px, 3vw, 42px);
+  font-size: clamp(26px, 3vw, 42px);
+  letter-spacing: -0.045em;
   font-weight: 600;
-  margin-bottom: 38px;
+}
+.tech-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 30px;
+}
+.tech-controls button {
+  padding: 9px 16px;
+  border: 1px solid #c7d4ed;
+  color: #123674;
+  font-weight: 650;
+  font-size: 14px;
+  background: white;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.tech-controls button:hover {
+  background: #edf4ff;
 }
 #studio-technology {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(150px, 44%), 1fr));
   gap: 8px;
 }
+.tech-ring {
+  display: contents;
+}
 #studio-technology a {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   font-weight: 600;
   font-size: 14px;
-  padding: 14px 10px;
-  color: var(--body-ink);
+  padding: 6px;
+  color: #081329;
   border-radius: 8px;
 }
 #studio-technology a:hover {
-  background: var(--tint);
+  background: #edf4ff;
 }
-#studio-technology svg {
-  flex-shrink: 0;
+.tech-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+  background: white;
+}
+.tech-mark svg {
+  width: 60%;
+  height: 60%;
+}
+.tech-dark .tech-mark {
+  background: #0b1730;
+}
+.tech-core {
+  display: none;
+}
+#studio-technology.tech-orbit {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 620px);
+  aspect-ratio: 1;
+  margin: auto;
+  background: radial-gradient(circle, #d1e2ff 0%, #edf4ff 23%, #f7faff 54%, transparent 72%);
+  container-type: inline-size;
+}
+.tech-orbit .tech-core {
+  display: block;
+  position: absolute;
+  inset: 42%;
+  width: 16%;
+  padding: 2.4%;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 6px 30px #1451ef30;
+}
+.tech-orbit .tech-ring {
+  display: block;
+  position: absolute;
+  inset: 33%;
+  pointer-events: none;
+  border: 1px solid #9bb8ef;
+  border-radius: 50%;
+  --period: 32s;
+  --turn: 1turn;
+  animation: tech-turn var(--period) linear infinite;
+}
+.tech-orbit .tech-ring:nth-of-type(2) {
+  inset: 19%;
+  --period: 50s;
+  --turn: -1turn;
+  animation-delay: -7s;
+}
+.tech-orbit .tech-ring:nth-of-type(3) {
+  inset: 5%;
+  --period: 72s;
+  animation-delay: -3s;
+}
+#studio-technology.tech-orbit a {
+  position: absolute;
+  pointer-events: auto;
+  translate: -50% -50%;
+  padding: 0;
+  border-radius: 50%;
+  animation: tech-counter var(--period) linear infinite;
+  animation-delay: inherit;
+}
+.tech-orbit .tech-mark {
+  width: 9cqi;
+  box-shadow:
+    0 3px 14px #0b39821a,
+    0 0 0 1px #c7dbfa;
+}
+.tech-orbit .tech-name {
+  position: absolute;
+  left: 50%;
+  top: 110%;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 5px 10px;
+  background: #081329;
+  color: white;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+.tech-orbit a:is(:hover, :focus-visible) .tech-name {
+  opacity: 1;
+}
+.tech-orbit a:is(:hover, :focus-visible) .tech-mark {
+  box-shadow:
+    0 0 0 2px #174eff,
+    0 5px 18px #0037bd42;
+}
+.tech-ring:has(a:is(:hover, :focus-visible)),
+.tech-ring a:is(:hover, :focus-visible) {
+  z-index: 3;
+}
+#studio-technology:is(.tech-paused, .tech-offscreen, :focus-within) :is(.tech-ring, a) {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  #studio-technology:has(a:hover) :is(.tech-ring, a) {
+    animation-play-state: paused;
+  }
+}
+@keyframes tech-turn {
+  to {
+    transform: rotate(var(--turn));
+  }
+}
+@keyframes tech-counter {
+  to {
+    transform: rotate(calc(-1 * var(--turn)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio #studio-technology.tech-orbit:not(.tech-paused) .tech-ring {
+    animation-name: tech-turn !important;
+    animation-duration: var(--period) !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: linear !important;
+  }
+  .studio #studio-technology.tech-orbit:not(.tech-paused) .tech-ring a {
+    animation-name: tech-counter !important;
+    animation-duration: var(--period) !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: linear !important;
+  }
 }
 #industries-container {
   display: block;
