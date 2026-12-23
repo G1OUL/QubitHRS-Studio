@@ -460,3 +460,73 @@ service-film button:hover {
     padding-bottom: 85px;
   }
 }
+.service-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px 26px;
+  flex-wrap: wrap;
+}
+.service-actions .case-link {
+  margin: 0;
+}
+.service-plan {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  color: #061127;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 18px;
+}
+.service-plan:hover {
+  background: #d9eaff;
+  color: #0037bd;
+}
+#services .service-view .service-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border-radius: 28px;
+  bottom: 30px;
+}
+.service-count button {
+  display: grid;
+  place-items: center;
+  color: white;
+  cursor: pointer;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+.service-count button:hover {
+  background: var(--deep-cobalt);
+}
+.service-count [data-step="-1"] i {
+  transform: rotate(180deg);
+}
+@media (max-width: 920px) {
+  #services .service-view .service-count {
+    bottom: auto;
+  }
+  .service-actions {
+    gap: 12px 20px;
+  }
+}
+@media (max-width: 920px) {
+  #services .service-view:not([hidden]) {
+    padding-block: max(112px, 20svh) 36px;
+  }
+  #services service-film button:not([hidden]) {
+    top: 22px;
+    bottom: auto;
+  }
+  #services .service-view ul {
+    margin-block: 16px;
+  }
+  #services .service-actions .case-link {
+    padding-block: 6px;
+  }
+}

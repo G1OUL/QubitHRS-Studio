@@ -32,13 +32,17 @@ async function run() {
       await page.locator('#division-03').focus();
       await page.keyboard.press('ArrowRight');
       assert.equal(await page.getAttribute('[role=tab][aria-selected=true]', 'id'), 'division-02');
-      assert.equal(await page.getAttribute('[role=tabpanel]:visible a', 'href'), 'ai-automation.html');
+      assert.equal(await page.getAttribute('[role=tabpanel]:visible .case-link', 'href'), 'ai-automation.html');
       await page.keyboard.press('End');
-      assert.equal(await page.getAttribute('[role=tabpanel]:visible a', 'href'), 'cybersecurity-defense.html');
+      assert.equal(await page.getAttribute('[role=tabpanel]:visible .case-link', 'href'), 'cybersecurity-defense.html');
       await page.keyboard.press('Home');
-      assert.equal(await page.getAttribute('[role=tabpanel]:visible a', 'href'), 'software-web.html');
+      assert.equal(await page.getAttribute('[role=tabpanel]:visible .case-link', 'href'), 'software-web.html');
       const tabBar = await page.locator('.service-tabs').boundingBox();
       assert.ok(Math.abs(tabBar.y - nav.height) <= 2, 'Service tabs moved away from header at ' + width);
+      await page.click('.service-view:visible [data-step="-1"]');
+      assert.equal(await page.getAttribute('[role=tab][aria-selected=true]', 'id'), 'division-05');
+      await page.click('.service-view:visible [data-step="1"]');
+      assert.equal(await page.getAttribute('.service-view:visible .service-plan', 'href'), 'scope.html?service=software-web#service-options');
       if (width > 920) {
         await page.click('.st-dropdown summary');
         assert.equal(await page.locator('.st-dropdown a:visible').count(), 6);
@@ -61,7 +65,10 @@ async function run() {
       }
     }
     await page.goto(base + 'index.html#division-04');
-    assert.equal(await page.getAttribute('[role=tabpanel]:visible a','href'), 'cloud-devops.html');
+    assert.equal(await page.getAttribute('[role=tabpanel]:visible .case-link','href'), 'cloud-devops.html');
+    await page.click('.service-view:visible .service-plan');
+    await page.waitForURL('**/scope.html?service=cloud-devops#service-options');
+    await page.waitForSelector('[data-scope-service="cloud-devops"][aria-pressed="true"]');
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(base);
     await page.waitForFunction(() => document.querySelector('.cinema video').currentTime > 0);
