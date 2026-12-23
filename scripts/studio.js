@@ -1,12 +1,64 @@
 (() => {
   const tools = document.getElementById("studio-technology");
-  if (tools)
-    tools.innerHTML = window.PORTFOLIO_DATA.technologies
-      .map(
-        (t) =>
-          `<a href="${t.url}" target="_blank" rel="noopener noreferrer">${t.icon}${t.id === "aws" ? "AWS" : t.name}</a>`,
-      )
-      .join("");
+  if (tools) {
+    const items = window.PORTFOLIO_DATA.technologies;
+    const play = document.getElementById("tech-play");
+    const view = document.getElementById("tech-view");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const dark = new Set(["apple", "nextjs", "github", "vercel", "aws"]);
+    let paused = reduced.matches;
+
+    // Place each logo once. Opposite rotations keep each link upright.
+    let start = 0;
+    for (const end of [5, 14, items.length]) {
+      const ring = document.createElement("div");
+      ring.className = "tech-ring";
+      const group = items.slice(start, end);
+      group.forEach((item, i) => {
+        const angle = (i * 2 * Math.PI) / group.length;
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.left = 50 + 50 * Math.sin(angle) + "%";
+        link.style.top = 50 - 50 * Math.cos(angle) + "%";
+        const name = item.id === "aws" ? "AWS" : item.name;
+        link.innerHTML =
+          '<span class="tech-mark" aria-hidden="true">' +
+          item.icon +
+          '</span><span class="tech-name">' +
+          name +
+          "</span>";
+        if (dark.has(item.id)) link.className = "tech-dark";
+        ring.append(link);
+      });
+      tools.append(ring);
+      start = end;
+    }
+    function update() {
+      const orbit = tools.classList.contains("tech-orbit");
+      tools.classList.toggle("tech-paused", paused);
+      play.hidden = !orbit;
+      play.textContent = paused ? "Play rotation" : "Pause rotation";
+      view.textContent = orbit ? "Show list" : "Show circles";
+    }
+    view.addEventListener("click", () => {
+      tools.classList.toggle("tech-orbit");
+      update();
+    });
+    play.addEventListener("click", () => {
+      paused = !paused;
+      update();
+    });
+    reduced.addEventListener("change", () => {
+      paused = reduced.matches;
+      update();
+    });
+    new IntersectionObserver(([entry]) => {
+      tools.classList.toggle("tech-offscreen", !entry.isIntersecting);
+    }).observe(tools);
+    update();
+  }
   const dropdown = document.querySelector(".st-dropdown");
   document.addEventListener("click", (e) => {
     if (!dropdown.contains(e.target)) dropdown.open = false;

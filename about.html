@@ -56,7 +56,7 @@
       }
     </script>
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="styles/studio.css?v=5" />
+    <link rel="stylesheet" href="styles/studio.css?v=6" />
     <link rel="stylesheet" href="styles/motion.css?v=5" />
     <link rel="stylesheet" href="styles/full-width.css?v=1" />
     <meta name="theme-color" content="#ffffff" />
@@ -213,7 +213,13 @@
 
       <section class="st-stack st-wrap" id="technology">
         <h2>Technologies we use</h2>
-        <div id="studio-technology"></div>
+        <div class="tech-controls">
+          <button type="button" id="tech-play" aria-controls="studio-technology">Pause rotation</button>
+          <button type="button" id="tech-view" aria-controls="studio-technology">Show list</button>
+        </div>
+        <div id="studio-technology" class="tech-orbit">
+          <img class="tech-core" src="assets/images/q-orbit.svg?v=5" alt="QubitHRS" />
+        </div>
       </section>
       <section class="section" id="mission-vision" style="padding-top: 16px; padding-bottom: 88px">
         <div class="container" style="max-width: 980px">
@@ -331,7 +337,7 @@
     <script src="scripts/modal.js?v=40"></script>
     <script src="scripts/contact.js?v=40"></script>
     <script src="scripts/main.js?v=37"></script>
-    <script src="scripts/studio.js?v=2"></script>
+    <script src="scripts/studio.js?v=4"></script>
     <script src="scripts/motion.js?v=5"></script>
   </body>
 </html>
