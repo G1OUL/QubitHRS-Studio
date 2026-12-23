@@ -1,0 +1,42 @@
+.i-arrow-down {
+  --icon: url("../assets/icons/arrow-down.svg");
+}
+.i-arrow-right {
+  --icon: url("../assets/icons/arrow-right.svg");
+}
+.i-arrow-up-right {
+  --icon: url("../assets/icons/arrow-up-right.svg");
+}
+.i-arrow-up {
+  --icon: url("../assets/icons/arrow-up.svg");
+}
+.i-chart-histogram {
+  --icon: url("../assets/icons/chart-histogram.svg");
+}
+.i-chevron-down {
+  --icon: url("../assets/icons/chevron-down.svg");
+}
+.i-cloud {
+  --icon: url("../assets/icons/cloud.svg");
+}
+.i-code {
+  --icon: url("../assets/icons/code.svg");
+}
+.i-cpu {
+  --icon: url("../assets/icons/cpu.svg");
+}
+.i-menu-2 {
+  --icon: url("../assets/icons/menu-2.svg");
+}
+.i-player-pause {
+  --icon: url("../assets/icons/player-pause.svg");
+}
+.i-player-play {
+  --icon: url("../assets/icons/player-play.svg");
+}
+.i-shield-lock {
+  --icon: url("../assets/icons/shield-lock.svg");
+}
+.i-x {
+  --icon: url("../assets/icons/x.svg");
+}

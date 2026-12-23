@@ -1,0 +1,29 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives and build artifacts
+*.zip
+*.tar.gz
+
+# Dependencies, build output, and environment files
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+data/
+
+# Agent workspace data
+.agents/
+
+# Remotion demo build & captured screens
+video/out/
+video/public/screens/
+
+# Permanently banned images
+assets/images/project-saas.jpg
+project-saas.jpg

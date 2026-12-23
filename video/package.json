@@ -1,0 +1,22 @@
+{
+  "name": "qubithrs-demo-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "capture": "node capture-screens.mjs",
+    "render": "remotion render src/index.ts QubitHRSDemo out/qubithrs-demo.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "playwright": "^1.49.0",
+    "typescript": "^5.6.0"
+  }
+}

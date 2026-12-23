@@ -1,0 +1,25 @@
+{
+  "name": "qubithrs-technology-solutions",
+  "version": "1.0.0",
+  "description": "QUBITHRS TECHNOLOGY SOLUTIONS - Web · Software · AI · Cybersecurity",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js",
+    "test": "node tests/smoke.test.cjs"
+  },
+  "keywords": [
+    "qubithrs",
+    "technology-solutions",
+    "software-engineering",
+    "artificial-intelligence",
+    "cybersecurity",
+    "portfolio",
+    "web-development",
+    "frontend",
+    "fullstack"
+  ],
+  "author": "QUBITHRS TECHNOLOGY SOLUTIONS",
+  "license": "MIT"
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none">
+<defs>
+<linearGradient id="blue" x1="7" y1="38" x2="38" y2="1" gradientUnits="userSpaceOnUse">
+<stop stop-color="#00299d"/><stop offset=".58" stop-color="#0046ed"/><stop offset="1" stop-color="#6198ff"/></linearGradient>
+<linearGradient id="cobalt" x1="40" y1="4" x2="18" y2="49" gradientUnits="userSpaceOnUse">
+<stop stop-color="#275eff"/><stop offset=".58" stop-color="#0034ba"/><stop offset="1" stop-color="#001970"/></linearGradient>
+</defs>
+<path d="M3 17Q3 14 6 12L22 3Q25 1 28 3L44 12L34 18L25 13L13 20V34L3 40Z" fill="url(#blue)"/>
+<path d="M47 14V34L37 28V20L47 14ZM5 42L15 36L25 41L29 39L38 45L28 50Q25 52 22 50Z" fill="url(#cobalt)"/>
+<path d="M22 22L48 37V48L22 33Z" fill="url(#blue)"/>
+</svg>
